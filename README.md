@@ -13,9 +13,7 @@ A cozy, mobile-friendly corkboard for your daily puzzles, with 56 games, optiona
 3. Commit the changes. GitHub Pages will republish from the configured branch.
 4. Reopen the site on desktop and mobile. You may need to close and reopen the phone's Home Screen app to load the new version.
 
-The old `games.json` is not needed: the current game list is embedded in `index.html`, so the deployment package intentionally omits it. If you still have an old `games.json` in the repository, you may remove it.
-
-The root `favicon.ico` and `assets/favicon-32.png` support browsers and bookmark surfaces that cache or prefer raster favicons. The package contains only website assets and documentation. **Supabase SQL migrations are distributed separately, not inside this deployment ZIP.** Dark Mode uses the existing board preferences column and requires no SQL migration. If your Supabase project is already up to date and syncing correctly, do not rerun old migrations. For a fresh installation, use the appropriate database setup/migration scripts for the features you plan to enable.
+The root `favicon.ico` and `assets/favicon-32.png` support browser tabs and bookmarks. Database migrations are separate from the GitHub Pages files; this UI cleanup needs no migration.
 
 ## Daily use
 
@@ -25,7 +23,7 @@ The root `favicon.ico` and `assets/favicon-32.png` support browsers and bookmark
 - **Show Unfinished / Show All:** Controls visibility without deleting history.
 - **Scorebook:** Shows score history, comparable averages, trends, and activity.
 - **Arrange Games:** Open the gear in the sticky header, then choose **Arrange games** at the bottom of Desk Settings; the dialog closes automatically and jumps to the organizer. Hidden results remain saved.
-- **Desk Settings:** Tap the gear beside Stats and the account button. Light, Dark, or System appearance, compact notes, Complete on Play, gentle sounds, and Reduce Motion all live in a small, dismissible dialog. Close it with ×, Escape, or by tapping the backdrop.
+- **Desk Settings:** Tap the gear beside Stats and the account button. Light, Dark, or System appearance, compact notes, Complete on Play, adjustable-on/off desk sounds, and Reduce Motion all live in a small, dismissible dialog. Close it with ×, Escape, or by tapping the backdrop.
 - **App and browser icons:** Matching daytime and nighttime variants are available; iOS may cache an icon installed before a theme change.
 
 ## Accounts and data
@@ -34,15 +32,20 @@ The static website is hosted by GitHub Pages. Supabase handles account authentic
 
 Never commit a Supabase database password, service role key, or secret API key. The site's publishable browser key is intentionally public; account data must remain protected by Supabase Row Level Security policies.
 
-## Scoring (v2.3.2)
+## Scoring
 
-All 56 games have a scoring definition: guided input, multi-part result, or completion-only. Score input is optional, and the Scorebook averages comparable results. Add further scoring formats or update maxima using the `SCORE_TYPES` registry in `index.html`. Existing scores are preserved as readable text and no Supabase migration is required.
+All 56 games have a scoring definition: guided input, multi-part result, or completion-only. Score input is optional, and the Scorebook averages comparable results. Add further scoring formats or update maxima using the `SCORE_TYPES` registry in `index.html`.
 
 The Parseword guided field records solve time plus optional assists/hints; past time-only entries remain valid.
 
-## New games (v2.3.2)
+## Recently added games
 
 - **Farflung** — https://farflung.game/ — guided points out of 500, placed after Globle.
 - **Kabloom** — https://kabloom.io/ — guided correct questions out of 7, placed after Jeopardium.
 
 Previously customized circuits automatically include these games in the appropriate section without resetting existing choices.
+
+## Interface details
+
+- **Compact notes:** The Done check expands across available room while keeping the same button height as Play, Skip, and Edit.
+- **Desk Sounds:** The stamp and pencil sounds have a slightly stronger, brief volume envelope. Toggle sounds in Desk Settings.
